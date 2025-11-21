@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меблі Комфорт - Оформлення замовлення</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans Unicode', 'Lucida Sans Regular', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Arial Narrow Bold', sans-serif;
+            text-shadow: 2px 2px 4px #888;
+            text-align: center;
+            text-decoration: underline;
+            font-stretch: extra-expanded;
+        }
+
+        form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        legend {
+            font-weight: 400;
+            font-variant: small-caps;
+            font-size: 1.2em;
+            color: #2c3e50;
+            padding: 0 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        label {
+            flex-basis: 30%;
+            text-align: right;
+            margin-right: 15px;
+            font-weight: lighter;
+            font-size-adjust: 0.5;
+        }
+
+        input, select, textarea, button, meter, output {
+            flex-basis: 65%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        textarea {
+            white-space: pre;
+            word-spacing: 5px;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        button {
+            width: auto;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            font: menu;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Меблі Комфорт</h1>
+    
+    <form id="furnitureForm" 
+          action="#" 
+          target="_self" 
+          name="orderForm" 
+          autocomplete="on" 
+          accept-charset="UTF-8" 
+          dir="ltr">
+
+        <fieldset class="client-info" dir="ltr" style="border-color: #4CAF50;">
+            <legend>Дані клієнта</legend>
+
+            <div class="form-group">
+                <label for="clientName" class="lbl-text" dir="ltr" lang="uk">Ваше ім'я:</label>
+                <input type="text" 
+                       id="clientName" 
+                       name="clientName" 
+                       class="input-field" 
+                       dir="auto" 
+                       autofocus 
+                       autocomplete="name" 
+                       required 
+                       placeholder="Введіть ПІБ">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Телефон:</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+380..." pattern="[0-9+]{10,13}">
+            </div>
+
+            <input type="hidden" name="userId" value="USER_12345">
+        </fieldset>
+
+        <fieldset>
+            <legend>Інформація про товар</legend>
+
+            <div class="form-group">
+                <label for="productSelect">Оберіть меблі:</label>
+                <select id="productSelect" name="product" class="prod-select" lang="uk" title="Список товарів" required>
+                    <option value="" label="-- Зробіть вибір --">-- Зробіть вибір --</option>
+                    <option id="opt1" value="sofa" dir="ltr" lang="uk" label="Диван 'Затишок'">Диван "Затишок"</option>
+                    <option id="opt2" value="table" label="Стіл 'Модерн'">Стіл "Модерн"</option>
+                    <option id="opt3" value="chair" label="Крісло 'Бос'">Крісло "Бос"</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantityRange">Кількість (шт):</label>
+                <input type="range" 
+                       id="quantityRange" 
+                       name="quantity" 
+                       min="1" 
+                       max="10" 
+                       step="1" 
+                       value="1">
+                <output name="quantOutput" for="quantityRange" style="font-weight: bold; margin-left: 10px;" lang="en">1</output>
+            </div>
+
+             <div class="form-group">
+                <label>Наявність на складі:</label>
+                <meter id="stockLevel" value="0.7" min="0" max="1" low="0.3" high="0.8" optimum="0.9" class="meter-style" dir="ltr"></meter>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Додатково</legend>
+
+            <div class="form-group" style="display: block;">
+                <label for="comments" style="display:block; text-align: left; margin-bottom: 5px;">Коментар до замовлення:</label>
+                <textarea id="comments" 
+                          name="comments" 
+                          title="Введіть ваші побажання" 
+                          required 
+                          lang="uk" 
+                          style="width: 95%; height: 80px;" 
+                          minlength="10" 
+                          placeholder="Наприклад: доставка після 18:00..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="sketchUpload">Ескіз (якщо є):</label>
+                <input type="file" id="sketchUpload" name="sketch" multiple accept="image/*">
+            </div>
+            
+            <details lang="uk" title="Довідка" open>
+                <summary>Умови доставки</summary>
+                <p style="font-size: 0.9em; color: #666;">Доставка по місту безкоштовна при замовленні від 5000 грн.</p>
+            </details>
+
+            <div style="display:none;">
+                <label>Ключ шифрування:</label>
+                <keygen name="security" challenge="randomchars" keytype="rsa" form="furnitureForm" class="key-hidden" title="Encryption" autofocus>
+            </div>
+        </fieldset>
+
+        <div class="btn-group">
+            <button type="submit" name="submitBtn" formtarget="_self" autofocus>Відправити замовлення</button>
+            
+            <button type="submit" name="saveDraft" formnovalidate style="background-color: #aaa;">Зберегти чернетку</button>
+        </div>
+
+    </form>
+</body>
+</html>
